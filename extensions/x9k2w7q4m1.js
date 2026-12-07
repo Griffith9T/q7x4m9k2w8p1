@@ -1,5 +1,5 @@
 // Archive extension. Catalogue data comes from the bundled JSON file in this repository.
-var DB_URL = "https://raw.githubusercontent.com/Griffith9T/q7x4m9k2w8p1/main/data/database-v2.1.json";
+var DB_URL = "https://cdn.jsdelivr.net/gh/Griffith9T/q7x4m9k2w8p1@main/data/database-v2.1.json";
 var DB_CACHE = null;
 
 function S(value) {
