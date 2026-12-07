@@ -60,6 +60,14 @@ function titleCategory(t) {
     return t && t.type === "movie" ? "movie" : "series";
 }
 
+// Only titles the catalogue actually hosts have playback links. The rest are metadata-only
+// rows; listing them would only offer episodes the player can never open.
+function isHosted(t) {
+    return !!(t && t.storage && t.storage.host &&
+        t.file_template && Array.isArray(t.file_template.qualities) &&
+        t.file_template.qualities.length > 0);
+}
+
 function toAnimeTitle(t) {
     var names = t.names || {};
     var epCount = safeNumber(t.total_episodes);
@@ -162,6 +170,7 @@ var Provider = {
         var records = [];
         for (var i = 0; i < titles.length; i++) {
             var t = titles[i];
+            if (!isHosted(t)) continue;
             if (category !== "all" && titleCategory(t) !== category) continue;
             if (query) {
                 var names = t.names || {};
@@ -178,7 +187,7 @@ var Provider = {
         var titles = allTitles();
         var out = [];
         for (var i = 0; i < titles.length && out.length < count; i++) {
-            if (titles[i].storage && titles[i].storage.host) out.push(toAnimeTitle(titles[i]));
+            if (isHosted(titles[i])) out.push(toAnimeTitle(titles[i]));
         }
         return out;
     },
@@ -204,6 +213,7 @@ var Provider = {
 
     getPlaybackGroups: function (titleId) {
         var t = findTitle(titleId);
+        if (!isHosted(t)) throw new Error("This title has no playable source in the catalogue");
         var nums = episodeNumbers(t);
         var episodes = [];
         for (var i = 0; i < nums.length; i++) {
@@ -223,6 +233,7 @@ var Provider = {
 
     getPlayerLinks: function (titleId, groupId, episodeId) {
         var t = findTitle(titleId);
+        if (!isHosted(t)) throw new Error("This title has no playable source in the catalogue");
         var epNum = 1;
         var marker = S(episodeId).lastIndexOf("::e");
         if (marker >= 0) {
