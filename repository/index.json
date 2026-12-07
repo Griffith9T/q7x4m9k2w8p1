@@ -1,0 +1,19 @@
+{
+    "extensions": [
+        {
+            "id": "x9k2w7q4m1",
+            "name": "Archive",
+            "version": "1.0.0",
+            "author": "Archive",
+            "lang": "en",
+            "capabilities": [
+                "LATEST_RELEASES",
+                "PLAYBACK"
+            ],
+            "resolverDependencies": [],
+            "isNsfw": false,
+            "type": "source",
+            "manifestUrl": "https://raw.githubusercontent.com/Griffith9T/q7x4m9k2w8p1/main/extensions/x9k2w7q4m1.manifest.json"
+        }
+    ]
+}
